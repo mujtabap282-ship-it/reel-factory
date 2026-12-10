@@ -17,7 +17,8 @@ os.makedirs(OUT, exist_ok=True)
 
 MODEL = "Wan-AI/Wan2.1-T2V-1.3B-Diffusers"
 gpu_name = torch.cuda.get_device_name(0) if torch.cuda.is_available() else "cpu"
-bf16 = torch.cuda.is_available() and torch.cuda.is_bf16_supported()
+# T4/P100 only emulate bf16 (falls back to a math attention kernel that needs ~18 GB and crashes), so use native fp16 unless the GPU is Ampere or newer.
+bf16 = torch.cuda.is_available() and torch.cuda.get_device_capability(0)[0] >= 8 and torch.cuda.is_bf16_supported()
 dtype = torch.bfloat16 if bf16 else torch.float16
 print("GPU:", gpu_name, "dtype:", dtype, flush=True)
 
