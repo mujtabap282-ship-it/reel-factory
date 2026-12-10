@@ -1,0 +1,7 @@
+out/
+broll/
+voice/
+kdir/
+kout/
+prompts.json
+__pycache__/

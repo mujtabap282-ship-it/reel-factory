@@ -1,0 +1,183 @@
+[
+  {
+    "id": "deposit-deadline-3-states",
+    "product": "deposit",
+    "title": "Your landlord is on a legal clock",
+    "broll": [
+      "cinematic close-up of a set of apartment keys being placed on an empty kitchen counter, moving boxes in soft focus background, warm morning light, shallow depth of field, 35mm film look",
+      "slow push-in on a wall calendar with days crossed off in red marker, cozy apartment, natural window light, cinematic",
+      "person sealing an envelope at a wooden desk, hands only, soft daylight, shallow depth of field, cinematic"
+    ],
+    "segments": [
+      {"say": "Moved out and your landlord still has your deposit? They're on a legal clock.", "show": "DEPOSIT NOT BACK?", "sub": "Your landlord is on a legal clock"},
+      {"say": "In California, it's twenty one days after you move out.", "show": "CALIFORNIA: 21 DAYS", "sub": "Cal. Civ. Code § 1950.5"},
+      {"say": "In New York, just fourteen days.", "show": "NEW YORK: 14 DAYS", "sub": "N.Y. Gen. Oblig. Law § 7-108"},
+      {"say": "In Texas, thirty days, once you've given a forwarding address in writing.", "show": "TEXAS: 30 DAYS", "sub": "Give your forwarding address in writing"},
+      {"say": "If the deadline passed, send a dated demand letter that cites your state's law.", "show": "DEADLINE PASSED?", "sub": "Send a written demand letter"},
+      {"say": "Find your state's deadline free. Link in bio.", "show": "FREE STATE LOOKUP", "sub": "depositdeadline.pages.dev"}
+    ],
+    "caption": "Landlord still has your security deposit? Every state sets a deadline. CA 21 days, NY 14, TX 30 (after a written forwarding address). Free lookup for all 50 states: link in bio. General info, not legal advice. #securitydeposit #tenantrights #renters #movingout"
+  },
+  {
+    "id": "itemized-bill",
+    "product": "medbill",
+    "title": "Never pay the summary bill",
+    "broll": [
+      "cinematic close-up of a hospital bill envelope on a kitchen table next to a coffee mug, morning light, shallow depth of field, 35mm",
+      "hands holding a long printed receipt-style document, scanning it with a pen, warm lamp light, cinematic close-up",
+      "person on the phone at a kitchen table looking at papers, soft window light, calm mood, cinematic, face not visible"
+    ],
+    "segments": [
+      {"say": "Got a hospital bill? Don't pay the summary.", "show": "DON'T PAY THE SUMMARY", "sub": "Hospital bills hide the details"},
+      {"say": "Call the billing office and ask for an itemized bill with the billing codes.", "show": "ASK FOR THE ITEMIZED BILL", "sub": "With the billing (CPT) codes"},
+      {"say": "Check every line. Look for the same charge listed twice, or care you never got.", "show": "LOOK FOR DUPLICATES", "sub": "Same code, same day, twice?"},
+      {"say": "Compare it with your insurer's explanation of benefits.", "show": "COMPARE WITH YOUR EOB", "sub": "Explanation of benefits"},
+      {"say": "Dispute errors in writing and ask them to pause collections while they review.", "show": "DISPUTE IN WRITING", "sub": "Ask for a hold during review"},
+      {"say": "Free bill checklist, link in bio.", "show": "FREE CHECKLIST", "sub": "medbillrescue.pages.dev"}
+    ],
+    "caption": "Before you pay a hospital bill, ask for the itemized version with billing codes, check for duplicates, compare with your EOB, and dispute errors in writing. Free checklist: link in bio. General info, not medical or legal advice. #medicalbills #hospitalbill #healthinsurance #personalfinance"
+  },
+  {
+    "id": "no-surprises-er",
+    "product": "medbill",
+    "title": "Out-of-network ER bill?",
+    "broll": [
+      "night exterior of a hospital emergency entrance with glowing red EMERGENCY sign, light rain, cinematic, moody",
+      "ambulance driving at night on a wet city street, lights reflecting, cinematic slow motion",
+      "a worried person's hands opening a letter at a desk under a lamp, night, cinematic close-up"
+    ],
+    "segments": [
+      {"say": "Went to the ER and got a surprise out-of-network bill?", "show": "SURPRISE ER BILL?", "sub": "Out-of-network doctor at the ER"},
+      {"say": "The federal No Surprises Act protects you for emergency care.", "show": "NO SURPRISES ACT", "sub": "Federal protection since 2022"},
+      {"say": "In most cases you owe only what you'd pay in network.", "show": "IN-NETWORK COST SHARING", "sub": "For emergency services"},
+      {"say": "Don't pay the extra. Call your insurer and the billing office and say the No Surprises Act applies.", "show": "DON'T PAY THE EXTRA", "sub": "Say the No Surprises Act applies"},
+      {"say": "Free surprise bill guide and checklist. Link in bio.", "show": "FREE GUIDE", "sub": "medbillrescue.pages.dev"}
+    ],
+    "caption": "Surprise out-of-network bill after emergency care? The federal No Surprises Act generally limits you to in-network cost-sharing. Free guide: link in bio. General info, not legal advice. #nosurprisesact #medicalbills #ERbill #healthinsurance"
+  },
+  {
+    "id": "charity-care",
+    "product": "medbill",
+    "title": "Nonprofit hospitals must offer financial help",
+    "broll": [
+      "wide cinematic shot of a large modern hospital building at golden hour, birds flying, hopeful mood",
+      "close-up of a form being filled out with a pen at a table, warm light, shallow depth of field",
+      "person exhaling with relief, sitting by a window holding a letter, silhouette, soft light, cinematic"
+    ],
+    "segments": [
+      {"say": "Can't afford a hospital bill? Ask this one question.", "show": "CAN'T AFFORD IT?", "sub": "Ask this one question"},
+      {"say": "Do you have a financial assistance policy?", "show": "\"FINANCIAL ASSISTANCE POLICY?\"", "sub": "Also called charity care"},
+      {"say": "Nonprofit hospitals are required by federal tax rules to have one.", "show": "NONPROFITS MUST HAVE ONE", "sub": "Federal tax rule for nonprofit hospitals"},
+      {"say": "Depending on your income, it can reduce or even erase the bill. Ask for the application.", "show": "ASK FOR THE APPLICATION", "sub": "Eligibility depends on income"},
+      {"say": "Free guide to hospital financial help. Link in bio.", "show": "FREE GUIDE", "sub": "medbillrescue.pages.dev"}
+    ],
+    "caption": "Nonprofit hospitals must have a financial assistance (charity care) policy. Depending on income it can cut or erase a bill. Ask for the application. Free guide: link in bio. General info only. #charitycare #hospitalbill #medicaldebt #personalfinance"
+  },
+  {
+    "id": "lemon-law-california",
+    "product": "lemon",
+    "title": "Is your new car a lemon? (California)",
+    "broll": [
+      "brand new car parked inside a dealership service bay with the hood open, fluorescent light, cinematic, moody",
+      "car on a tow truck driving along a sunny California highway, palm trees, cinematic wide shot",
+      "close-up of a stack of car repair orders on a passenger seat, natural light, shallow depth of field"
+    ],
+    "segments": [
+      {"say": "New car keeps going back to the shop? In California, it might be a lemon.", "show": "IS YOUR CAR A LEMON?", "sub": "California lemon law"},
+      {"say": "Within eighteen months or eighteen thousand miles, it's presumed a lemon after four repair tries for the same problem,", "show": "4 REPAIR TRIES", "sub": "Same problem · 18 mo / 18,000 mi"},
+      {"say": "two tries for a serious safety defect,", "show": "2 FOR SAFETY DEFECTS", "sub": "Could cause death or serious injury"},
+      {"say": "or more than thirty days in the shop.", "show": "30+ DAYS IN THE SHOP", "sub": "Days don't have to be in a row"},
+      {"say": "Keep every repair order. Free lemon checklist, link in bio.", "show": "KEEP EVERY REPAIR ORDER", "sub": "General info, not legal advice"}
+    ],
+    "caption": "California lemon law presumption (Civ. Code § 1793.22): within 18 months / 18,000 miles, 4 repair attempts for the same problem, 2 for a serious safety defect, or 30+ days in the shop. Keep every repair order. General info, not legal advice. #lemonlaw #california #carproblems #newcar"
+  },
+  {
+    "id": "lemon-law-texas",
+    "product": "lemon",
+    "title": "Texas lemon law in 30 seconds",
+    "broll": [
+      "pickup truck broken down on the shoulder of a Texas highway at sunset, hazard lights on, cinematic wide shot",
+      "mechanic's hands under a car hood with a work light, garage, cinematic close-up",
+      "person writing a letter at a kitchen table with car keys beside the paper, warm light, cinematic"
+    ],
+    "segments": [
+      {"say": "Texas drivers, your new vehicle has lemon law protection.", "show": "TEXAS LEMON LAW", "sub": "Tex. Occ. Code §§ 2301.601-.613"},
+      {"say": "Four repair tries for the same defect in the first twenty four months or twenty four thousand miles,", "show": "4 TRIES · 24 MO / 24K MI", "sub": "Same defect, still not fixed"},
+      {"say": "two for a serious safety hazard, or thirty days out of service.", "show": "2 SAFETY · 30 DAYS", "sub": "Loaner days don't count"},
+      {"say": "You must send the manufacturer written notice and give them one last chance to fix it.", "show": "WRITTEN NOTICE REQUIRED", "sub": "Certified mail recommended"},
+      {"say": "File within six months of those limits. Free checklist, link in bio.", "show": "FILE WITHIN 6 MONTHS", "sub": "General info, not legal advice"}
+    ],
+    "caption": "Texas lemon law: 4 repair attempts (2 for a serious safety hazard) or 30 days out of service within 24 months / 24,000 miles, plus written notice to the manufacturer. File within 6 months. Source: TxDMV. General info, not legal advice. #lemonlaw #texas #truck #carproblems"
+  },
+  {
+    "id": "deposit-forwarding-address",
+    "product": "deposit",
+    "title": "The one thing to do on move-out day",
+    "broll": [
+      "empty apartment living room after move out, sunlight on clean wooden floor, dust particles in light, cinematic",
+      "person photographing an empty room with a smartphone, hands and phone in focus, soft light",
+      "hand dropping a letter into a blue mailbox on a city street, cinematic close-up"
+    ],
+    "segments": [
+      {"say": "Moving out? Do these three things to get your deposit back.", "show": "MOVING OUT?", "sub": "3 things to do"},
+      {"say": "One. Photograph every room the day you leave.", "show": "1 · PHOTOGRAPH EVERY ROOM", "sub": "Date-stamped photos"},
+      {"say": "Two. Give your forwarding address in writing. In some states the clock depends on it.", "show": "2 · FORWARDING ADDRESS", "sub": "In writing, keep a copy"},
+      {"say": "Three. Know your state's deadline, from fourteen to sixty days.", "show": "3 · KNOW YOUR DEADLINE", "sub": "14 to 60 days, depending on state"},
+      {"say": "Free deadline lookup for every state. Link in bio.", "show": "FREE LOOKUP", "sub": "depositdeadline.pages.dev"}
+    ],
+    "caption": "Moving out? Photograph every room, give your forwarding address in writing, and know your state's deposit deadline (14 to 60 days). Free lookup: link in bio. General info, not legal advice. #movingout #securitydeposit #renters #tenanttips"
+  },
+  {
+    "id": "good-faith-estimate",
+    "product": "medbill",
+    "title": "Paying cash? Get a Good Faith Estimate",
+    "broll": [
+      "clean modern medical clinic reception desk, soft daylight, nobody in frame, cinematic",
+      "close-up of a printed cost estimate document with numbers, pen resting on it, shallow depth of field",
+      "person comparing two documents side by side on a desk, hands only, warm light"
+    ],
+    "segments": [
+      {"say": "Uninsured or paying cash for care? Ask for a Good Faith Estimate.", "show": "PAYING CASH?", "sub": "Ask for a Good Faith Estimate"},
+      {"say": "Providers have to give you one when you schedule care if you're uninsured or self-pay.", "show": "IT'S REQUIRED", "sub": "For uninsured / self-pay patients"},
+      {"say": "If the final bill is four hundred dollars or more above the estimate, you can dispute it.", "show": "$400+ OVER? DISPUTE IT", "sub": "Federal patient-provider dispute process"},
+      {"say": "Keep the estimate. Free guide, link in bio.", "show": "KEEP THE ESTIMATE", "sub": "medbillrescue.pages.dev"}
+    ],
+    "caption": "Uninsured or self-pay? You can get a Good Faith Estimate before care, and if the bill comes in $400+ above it you can use the federal dispute process. Free guide: link in bio. General info only. #goodfaithestimate #medicalbills #uninsured #healthcare"
+  },
+  {
+    "id": "lemon-law-new-jersey",
+    "product": "lemon",
+    "title": "New Jersey: 20 days in the shop",
+    "broll": [
+      "new SUV parked in a dealership service lane, rainy day, reflections, cinematic",
+      "close-up of a car dashboard with a warning light glowing, night, cinematic",
+      "person reading a certified mail receipt at a table, warm light, close-up"
+    ],
+    "segments": [
+      {"say": "New Jersey has one of the strongest lemon laws.", "show": "NEW JERSEY LEMON LAW", "sub": "N.J.S.A. 56:12-29"},
+      {"say": "First two years or twenty four thousand miles.", "show": "2 YEARS / 24,000 MI", "sub": "Term of protection"},
+      {"say": "Three repair tries, one for a serious safety defect, or just twenty days out of service.", "show": "3 TRIES · 20 DAYS", "sub": "1 try for a serious safety defect"},
+      {"say": "Then send the manufacturer a final chance notice by certified mail.", "show": "CERTIFIED MAIL NOTICE", "sub": "Give one final repair chance"},
+      {"say": "Free lemon checklist, link in bio.", "show": "FREE CHECKLIST", "sub": "General info, not legal advice"}
+    ],
+    "caption": "New Jersey lemon law: within 2 years / 24,000 miles, 3 repair attempts (1 for a serious safety defect) or 20 days out of service, then a certified-mail final-chance notice. Source: NJ Division of Consumer Affairs. General info, not legal advice. #lemonlaw #newjersey #carproblems"
+  },
+  {
+    "id": "deposit-demand-letter",
+    "product": "deposit",
+    "title": "What a demand letter actually does",
+    "broll": [
+      "close-up of a printed letter being signed with a fountain pen, warm desk lamp, cinematic",
+      "a hand holding a certified mail receipt in front of a post office counter, shallow depth of field",
+      "small claims courthouse exterior on a sunny day, steps and columns, cinematic wide"
+    ],
+    "segments": [
+      {"say": "Landlord ignoring your texts about the deposit? Stop texting.", "show": "STOP TEXTING", "sub": "Put it in writing"},
+      {"say": "A demand letter puts it in writing. It cites your state's law and sets a deadline, usually ten days.", "show": "CITE THE LAW · SET A DEADLINE", "sub": "10 days is common"},
+      {"say": "Send it certified so you can prove it arrived.", "show": "SEND IT CERTIFIED", "sub": "Proof of delivery"},
+      {"say": "It's also your evidence if you go to small claims.", "show": "YOUR EVIDENCE", "sub": "For small claims court"},
+      {"say": "Free state lookup and letter preview. Link in bio.", "show": "FREE LETTER PREVIEW", "sub": "depositdeadline.pages.dev"}
+    ],
+    "caption": "Landlord ignoring you about your deposit? A dated demand letter citing your state's law, with a 10-day deadline and sent certified, is your strongest next step and your evidence for small claims. Free preview: link in bio. General info, not legal advice. #securitydeposit #demandletter #tenantrights"
+  }
+]

@@ -1,0 +1,97 @@
+name: Daily reel
+on:
+  schedule:
+    - cron: "35 0 * * *"   # 06:05 IST, ready before the US morning posting window
+  workflow_dispatch:
+    inputs:
+      script_id:
+        description: "Script id to render (blank = next in rotation)"
+        required: false
+      use_gpu:
+        description: "Generate AI B-roll on Kaggle GPU"
+        type: boolean
+        default: true
+permissions:
+  contents: write
+concurrency: daily-reel
+jobs:
+  reel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    env:
+      KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+      KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+      VOICE_URL: https://huggingface.co/rhasspy/piper-voices/resolve/main/en/en_US/libritts_r/medium/en_US-libritts_r-medium.onnx
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Tools
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+          pip install -q piper-tts pillow kaggle
+      - name: Pick script
+        id: pick
+        run: |
+          python - <<'EOF'
+          import json, os
+          s = json.load(open("scripts/scripts.json"))
+          want = "${{ github.event.inputs.script_id }}".strip()
+          if want:
+              sid = want
+          else:
+              n = int(open("state/next.txt").read().strip() or 0) if os.path.exists("state/next.txt") else 0
+              sid = s[n % len(s)]["id"]
+              os.makedirs("state", exist_ok=True)
+              open("state/next.txt", "w").write(str((n + 1) % len(s)))
+          sc = next(x for x in s if x["id"] == sid)
+          json.dump([{"name": f"{sid}-{i}", "prompt": p} for i, p in enumerate(sc["broll"])], open("prompts.json", "w"))
+          open(os.environ["GITHUB_OUTPUT"], "a").write(f"sid={sid}\n")
+          print("script:", sid)
+          EOF
+      - name: AI B-roll on Kaggle GPU
+        if: env.KAGGLE_KEY != '' && (github.event_name == 'schedule' || github.event.inputs.use_gpu == 'true')
+        continue-on-error: true
+        run: |
+          mkdir -p kdir broll
+          python - <<'EOF'
+          import json, os
+          src = open("gpu/broll.py").read().replace("PROMPTS_INLINE = None", "PROMPTS_INLINE = " + json.dumps(json.load(open("prompts.json"))), 1)
+          open("kdir/broll.py", "w").write(src)
+          json.dump({"id": f"{os.environ['KAGGLE_USERNAME']}/reel-broll", "title": "reel-broll", "code_file": "broll.py",
+                     "language": "python", "kernel_type": "script", "is_private": True, "enable_gpu": True,
+                     "enable_internet": True, "dataset_sources": [], "competition_sources": [], "kernel_sources": []},
+                    open("kdir/kernel-metadata.json", "w"))
+          EOF
+          kaggle kernels push -p kdir
+          for i in $(seq 1 110); do
+            sleep 60
+            st=$(kaggle kernels status "$KAGGLE_USERNAME/reel-broll" 2>&1 | tail -1)
+            echo "[$i min] $st"
+            case "$st" in *COMPLETE*|*complete*) break;; *ERROR*|*error*|*CANCEL*) echo "kaggle run failed"; break;; esac
+          done
+          kaggle kernels output "$KAGGLE_USERNAME/reel-broll" -p kout || true
+          find kout -name '*.mp4' -exec cp {} broll/ \; || true
+          cat kout/broll/log.json 2>/dev/null || true
+          ls -la broll
+      - name: Voice
+        run: |
+          mkdir -p voice
+          curl -sSfL "$VOICE_URL" -o voice/v.onnx
+          curl -sSfL "$VOICE_URL.json" -o voice/v.onnx.json
+      - name: Render
+        run: |
+          python src/render.py "${{ steps.pick.outputs.sid }}" --broll broll --voice voice/v.onnx --out "out/${{ steps.pick.outputs.sid }}.mp4"
+          ls -la out
+      - name: Publish as a release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="reel-$(date -u +%Y%m%d)-${{ steps.pick.outputs.sid }}"
+          gh release create "$tag" out/*.mp4 out/*.txt --title "$tag" --notes-file "out/${{ steps.pick.outputs.sid }}.txt" || \
+          gh release upload "$tag" out/*.mp4 out/*.txt --clobber
+      - name: Save rotation
+        if: github.event_name == 'schedule' || github.event.inputs.script_id == ''
+        run: |
+          git config user.name "reel-bot"; git config user.email "reel-bot@users.noreply.github.com"
+          git add state/next.txt && git commit -m "rotate: next script" && git push || echo "nothing to commit"
