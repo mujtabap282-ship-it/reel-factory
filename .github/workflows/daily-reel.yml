@@ -64,12 +64,14 @@ jobs:
                      "enable_internet": True, "dataset_sources": [], "competition_sources": [], "kernel_sources": []},
                     open("kdir/kernel-metadata.json", "w"))
           EOF
-          kaggle kernels push -p kdir
+          kaggle kernels push -p kdir 2>&1 | tee push.log
+          grep -qiE 'error|invalid|denied|verify' push.log && { echo 'kaggle push failed'; exit 0; }
           for i in $(seq 1 110); do
             sleep 60
             st=$(kaggle kernels status "$KAGGLE_USERNAME/reel-broll" 2>&1 | tail -1)
             echo "[$i min] $st"
-            case "$st" in *COMPLETE*|*complete*) break;; *ERROR*|*error*|*CANCEL*) echo "kaggle run failed"; break;; esac
+            lc=$(echo "$st" | tr '[:upper:]' '[:lower:]')
+            case "$lc" in *complete*) break;; *error*|*cancel*|*404*|*403*|*401*|*not\ found*) echo "kaggle run failed"; break;; esac
           done
           kaggle kernels output "$KAGGLE_USERNAME/reel-broll" -p kout || true
           find kout -name '*.mp4' -exec cp {} broll/ \; || true
