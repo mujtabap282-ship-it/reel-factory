@@ -21,6 +21,7 @@ jobs:
     env:
       KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
       KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+      KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
       VOICE_URL: https://huggingface.co/rhasspy/piper-voices/resolve/main/en/en_US/libritts_r/medium/en_US-libritts_r-medium.onnx
     steps:
       - uses: actions/checkout@v4
@@ -50,7 +51,7 @@ jobs:
           print("script:", sid)
           EOF
       - name: AI B-roll on Kaggle GPU
-        if: env.KAGGLE_KEY != '' && (github.event_name == 'schedule' || github.event.inputs.use_gpu == 'true')
+        if: (env.KAGGLE_KEY != '' || env.KAGGLE_API_TOKEN != '') && (github.event_name == 'schedule' || github.event.inputs.use_gpu == 'true')
         continue-on-error: true
         run: |
           mkdir -p kdir broll

@@ -12,7 +12,8 @@ If the GPU step is unavailable, the video still renders with an animated gradien
 
 ## Setup (one time)
 Repository secrets (Settings → Secrets and variables → Actions):
-- `KAGGLE_USERNAME`, `KAGGLE_KEY`: from kaggle.com → Settings → API → Create New Token (phone-verified account needed for GPU + internet).
+- `KAGGLE_USERNAME`: your Kaggle username.
+- `KAGGLE_API_TOKEN`: the token Kaggle shows under Settings → API → Generate New Token (or `KAGGLE_KEY` from a legacy kaggle.json). A phone-verified account is needed for GPU + internet.
 
 Run it now: Actions → **Daily reel** → Run workflow.
 
