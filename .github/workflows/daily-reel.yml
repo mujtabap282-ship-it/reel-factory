@@ -30,7 +30,7 @@ jobs:
       - name: Tools
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
-          pip install -q piper-tts pillow kaggle
+          pip install -q piper-tts pillow kaggle six
       - name: Pick script
         id: pick
         run: |
