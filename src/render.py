@@ -86,7 +86,7 @@ def card(seg, idx, total, product, path):
 
 def tts(text, voice, path):
     if voice:
-        r = subprocess.run([sys.executable, "-m", "piper", "-m", voice, "-f", path], input=text,
+        r = subprocess.run([sys.executable, "-m", "piper", "-m", voice, "-f", path, "--length-scale", os.environ.get("VOICE_SPEED", "1.18"), "-s", os.environ.get("VOICE_SPEAKER", "0"), "--sentence-silence", "0.25"], input=text,
                            capture_output=True, text=True)
         if r.returncode == 0 and os.path.exists(path):
             with wave.open(path) as w:
@@ -122,7 +122,7 @@ def main():
     parts = []
     for i, seg in enumerate(segs):
         wav, png, mp4 = f"{tmp}/s{i}.wav", f"{tmp}/s{i}.png", f"{tmp}/s{i}.mp4"
-        dur = tts(seg["say"], a.voice, wav) + 0.35
+        dur = tts(seg["say"], a.voice, wav) + 0.6
         card(seg, i, len(segs), script["product"], png)
         clip = clips[i % len(clips)] if clips else None
         bg_in, bg_f = background(clip, dur, i, None)
